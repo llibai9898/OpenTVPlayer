@@ -1,39 +1,39 @@
-package com.opentv.player
+包 com.opentv.player
 
-import android.content.Intent
-import android.net.Uri
-import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
-import android.view.LayoutInflater
-import android.view.View
-import android.widget.Button
-import android.widget.EditText
-import android.widget.ImageButton
-import android.widget.LinearLayout
-import android.widget.ProgressBar
-import android.widget.RadioButton
-import android.widget.TextView
-import androidx.activity.result.contract.ActivityResultContracts
-import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
-import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
-import com.opentv.player.data.Channel
-import com.opentv.player.data.EpgParser
-import com.opentv.player.data.EpgProgram
-import com.opentv.player.data.EpgStore
-import com.opentv.player.data.Http
-import com.opentv.player.data.Library
-import com.opentv.player.data.M3uParser
-import com.opentv.player.data.PlaybackPrefs
-import com.opentv.player.data.Playlist
-import com.opentv.player.data.PlaylistRepository
-import com.opentv.player.data.PlaylistType
-import com.opentv.player.data.XtreamClient
-import com.opentv.player.net.StreamResolver
-import com.opentv.player.ui.ChannelAdapter
-import com.opentv.player.ui.GroupAdapter
+导入 android.content.Intent
+导入 android.net.Uri
+导入 android.os.Bundle
+导入 android.os.Handler
+导入 android.os.Looper
+导入 android.view.LayoutInflater
+导入 android.view.View
+导入 android.widget.Button
+导入 android.widget.EditText
+导入 android.widget.ImageButton
+导入 android.widget.LinearLayout
+导入 android.widget.ProgressBar
+导入 android.widget.RadioButton
+导入 android.widget.TextView
+导入 androidx.activity.result.contract.ActivityResultContracts
+导入 androidx.appcompat.app.AlertDialog
+导入 androidx.appcompat.app.AppCompatActivity
+导入 androidx.recyclerview.widget.LinearLayoutManager
+导入 androidx.recyclerview.widget.RecyclerView
+导入 com.opentv.player.data.Channel
+导入 com.opentv.player.data.EpgParser
+导入 com.opentv.player.data.EpgProgram
+导入 com.opentv.player.data.EpgStore
+导入 com.opentv.player.data.Http
+导入 com.opentv.player.data.Library
+导入 com.opentv.player.data.M3uParser
+导入 com.opentv.player.data.PlaybackPrefs
+导入 com.opentv.player.data.Playlist
+导入 com.opentv.player.data.PlaylistRepository
+导入 com.opentv.player.data.PlaylistType
+导入 com.opentv.player.data.XtreamClient
+导入 com.opentv.player.net.StreamResolver
+导入 com.opentv.player.ui.ChannelAdapter
+导入 com.opentv.player.ui.GroupAdapter
 import com.opentv.player.ui.Ui
 import com.opentv.player.ui.askPin
 import kotlinx.coroutines.CoroutineScope
@@ -219,8 +219,22 @@ class MainActivity : AppCompatActivity() {
         rebuildGroups()
         refreshChannels()
         updateStatus()
-        if (playlists.isEmpty()) showAddDialog()
+        if (playlists.isEmpty()) addDefaultPlaylists()
     }
+    /** 首次启动且无播放列表时，自动注入内置订阅源。 */
+private fun addDefaultPlaylists() {
+    val pl = Playlist(
+        id = UUID.randomUUID().toString(),
+        name = "家庭直播",
+        type = PlaylistType.M3U,
+        sourceUrl = "http://43.139.117.79:90/m3u",
+        epgUrl = "http://epg.51zmt.top:8000/e.xml"
+    )
+    playlists.add(pl)
+    repo.savePlaylists(playlists)
+    refreshPlaylists(silent = false)
+}
+
 
     private fun rebuildGroups() {
         groups = Library.groups(this, channels, favorites)
