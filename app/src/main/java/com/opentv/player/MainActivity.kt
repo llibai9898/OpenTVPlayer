@@ -227,7 +227,7 @@ private fun addDefaultPlaylists() {
         id = UUID.randomUUID().toString(),
         name = "家庭直播",
         type = PlaylistType.M3U,
-        sourceUrl = "http://43.139.117.79:90/m3u",
+        sourceUrl = "http://43.139.117.79:29090/m3u",
         epgUrl = "http://epg.51zmt.top:8000/e.xml"
     )
     playlists.add(pl)
